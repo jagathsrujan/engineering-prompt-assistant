@@ -1,21 +1,25 @@
 # Project status
 
-**Current direction** — Evaluate the [Skydive multi-agent workflow](docs/SKYDIVE.md) using existing apps first. No app implementation is requested during this planning stage.
+**15 December 2026 · Planning and evaluation**
 
-**If explicitly asked to build later** — Run `swift test`, then add the macOS executable target, menu bar entry and floating panel. Wire manual text input through the bundled instructions and a labelled fixture provider into PromptCore.Review. Continue with a real model provider and guarded insertion.
+The current deliverable is a workflow design. The proposed overlay and voice paths are unimplemented. No desktop settings, agent permissions or subscriptions need to change to read this plan.
 
-## Progress
+## Suggested next experiment
 
-- [x] Assemble the product brief, research, runtime prompt and 18 synthetic cases.
-- [x] Create Swift package with response validation, insertion boundaries and pinned session resolution.
-- [ ] Desktop panel, keyboard shortcut, selection handling and real inference.
-- [ ] Project memory, engineering checks, correction flow and reference review.
-- [ ] Codex Desktop, Claude Code Desktop and Antigravity Desktop activity adapters.
-- [ ] Mechanical, aerospace and electronics context readers and proactive advice.
-- [ ] Semantic evaluation, per-app smoke tests, packaging and user guide.
+Try one synthetic [Skydive handoff](docs/SKYDIVE.md) with a lead and two workers. Switch a constraint while the work is in progress. Compare the corrected outcome with the original and check the evidence. Use [the evaluation plan](docs/AUTONOMY.md) to determine if additional instructions help. Choose future work from observed failures.
 
-## Verification log
+| If the trial shows… | Consider… |
+|---|---|
+| The existing overlay works well | Keep the workflow as short prompts and project notes |
+| You miss background events | A small [status widget](docs/INTERACTION.md) fed by confirmed events |
+| You need to talk while a specialist works | Test delegated speech with an independently selected backend |
+| Domain notes make solutions worse | Remove them from default prompts and retain only the useful references |
+| The wrong part or revision is chosen | Add authoritative selection and revision data before more automation |
 
-The starter is a library. Desktop integration and model quality have not been evaluated. Keep each future entry short. Include tested commands, outcome, environment and any remaining blocker.
+## What is verified
 
-- 2026-12-14 · Apple Silicon Mac, Swift 6.4.2 · `swift test` passed 6 XCTest tests with 0 failures. `swift build -c release` passed for the PromptCore library.
+- The original Swift library had six passing tests and a successful release library build on 14 December 2026. These tests cover structural behavior only.
+- On 15 December 2026 all six library tests passed again with the shorter prompt resource.
+- Product research, workflow examples, prompt guidance and the evaluation design are written. No live Skydive dispatch, multi-provider benchmark, technical-language compliance review or voice latency trial has been performed.
+
+The [optional editor](docs/BUILD.md) remains available as a separate design if explicitly requested.

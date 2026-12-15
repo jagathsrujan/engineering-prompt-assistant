@@ -1,6 +1,6 @@
-# Build a macOS prompt editor for engineering work
+# Optional prompt editor design
 
-Implement each milestone end to end, then continue through the remaining milestones in [the handoff](../AGENTS.md). Use the companion [editor instructions](../Sources/PromptCore/Resources/Engineering-Prompt-Editor.txt) for the rewrite model. The product's only output is text the user can review, edit and insert. Never execute the engineering request, start agents, submit messages, or alter designs.
+This is an independent, draft-only implementation option for a future build request. The [current workflow](SKYDIVE.md) can run without it. The [interaction plan](INTERACTION.md) describes lighter alternatives. The implementation suggestions below can change as evidence improves. The [editor prompt](../Sources/PromptCore/Resources/Engineering-Prompt-Editor.txt) applies only to the text editor. Keep the editor unable to send prompts or modify designs.
 
 ## The first interaction
 
@@ -88,4 +88,4 @@ Trigger suggestions when a relevant event arrives or a draft is being edited. A 
 | A session stops after an error | Do not report success. |
 | An app supplies no model name | Display unknown. Keep rewriting available. |
 
-For a pilot, collect 30 consented examples across the three domains with the user's intended meaning and acceptable outputs. Compare transcript-only rewriting against context-aware rewriting on the same examples. Track altered engineering facts, incorrect action scope, unnecessary questions, acceptance without edits and time to an approved draft. Treat every silent change to a critical engineering fact as a defect. Keep a held-out set when tuning prompts.
+For a later pilot, collect consented examples across the relevant domains. Compare transcript-only rewriting against context-aware rewriting on the same examples. Track altered engineering facts, incorrect action scope, unnecessary questions, acceptance without edits and time to an approved draft. Treat every silent change to a critical engineering fact as a defect. Keep a held-out set when tuning prompts.

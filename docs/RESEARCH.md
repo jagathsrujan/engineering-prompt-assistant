@@ -1,5 +1,7 @@
 # Engineering prompt assistants on macOS
 
+Historical research for a draft editor. For the current multi-agent proposal, see the [Skydive workflow](SKYDIVE.md).
+
 **Research review · 14 December 2026**
 Scope covers the desktop versions of Codex, Claude Code in Claude Desktop, and Google Antigravity. The goal is to improve an unsent draft from any speech recognizer while preserving design intent. The product must leave execution to the receiving agent and the user.
 

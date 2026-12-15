@@ -1,54 +1,33 @@
 # Engineering Prompt Assistant
 
-A macOS companion for turning rough dictation into precise prompts for mechanical, aerospace and electronics work. Keep using the speech input in **Codex Desktop, Claude Code in Claude Desktop, or Google Antigravity Desktop**. Select an unsent draft, review the proposed wording and insert it yourself.
+A plan for coordinating engineering work by voice across Codex, Claude Code, Antigravity and Grok while you stay in your current Mac window. Skydive handles visible interactions. A lead model makes routing and engineering decisions. Specialists choose how to solve the problem. You can change the goal at either level.
 
-**Current state** · This repository contains a tested Swift core, product specification, research and evaluation cases. The menu bar application, model providers, desktop integrations and engineering context readers are still to be built. See [progress](STATUS.md).
+**Planning stage.** Start with the existing ChatGPT Mac interface and a private project note. No custom application, live connector or working voice backend is included.
 
-## Try the workflow without building an app
+## Try a handoff
 
-Read the [Skydive multi-agent workflow](docs/SKYDIVE.md). It includes reusable instructions, a five-line handoff, a worked example across three desktop agents, and criteria for deciding what to automate later.
+1. Open a lead conversation and give it the project goal, the current revision and any fixed constraints.
+2. Show an approved drawing or report. Ask Skydive “Point to the opening I mean. Draft a check for a 0.50 mm shift to the left. Keep connector J2 fixed. Show me who needs to review it.”
+3. Check the destination and draft. Share the task manually or authorize the specific dispatch. Ask for a brief update when the result is ready.
+4. Try a correction such as “Use 0.30 mm instead.” Check that the old result is set aside and the unaffected board review remains valid.
 
-## Start the build with any coding agent
+## Read only what you need
 
-Clone this repository or download its ZIP and open the extracted folder in an agent with file and terminal access. Use a Mac with Xcode for the desktop build. Paste this instruction into the agent.
-
-> Read AGENTS.md and STATUS.md. Implement the complete macOS Engineering Prompt Assistant in this repository. Start at the first unfinished task and continue through all milestones, tests and app packaging. Make actual code changes. Keep STATUS.md current so another agent can resume. Report the build location, checks run and any remaining blockers.
-
-No earlier conversation is needed. For agents with limited context, the [build specification](docs/BUILD.md) is the primary product reference. The [research and code review](docs/RESEARCH.md) is optional background.
-
-## Example
-
-The selected part is the enclosure lid in revision C.
-
-**Dictation**
-“Take two millimeters off this, sorry one millimeter off the height, just see if the board still fits. Don't touch the file.”
-
-**Proposed prompt**
-“Check whether reducing the revision C enclosure lid height by 1 mm would still allow the existing board to fit. Report clearance issues without modifying the file.”
-
-If the units or target are unclear, the editor asks a short question. If another agent used a different board revision, the editor shows that discrepancy separately. It never sends the message.
-
-## Run the starter
-
-Use Swift 5.9 or newer with Swift Package Manager. The current library and tests have no external package dependencies and require no model credentials.
-
-```sh
-git clone https://github.com/jagathsrujan/engineering-prompt-assistant.git
-cd engineering-prompt-assistant
-swift test
-swift build -c release
-```
-
-The release command currently builds a library. The first app milestone adds a launchable desktop target. The existing tests check response validation, insertion boundaries, session matching and resource integrity. They do not measure model accuracy.
-
-| File | Purpose |
+| Question | Guide |
 |---|---|
-| [AGENTS.md](AGENTS.md) | Task order, engineering constraints and completion criteria |
-| [STATUS.md](STATUS.md) | Resume point and verification record |
-| [docs/BUILD.md](docs/BUILD.md) | Desktop workflow, agent adapters, engineering context and acceptance criteria |
-| [docs/RESEARCH.md](docs/RESEARCH.md) | Product comparisons, source links and reproducible failure cases |
-| [Editor instructions](Sources/PromptCore/Resources/Engineering-Prompt-Editor.txt) | Runtime instructions for the rewriting model |
-| [Evaluation cases](Tests/PromptCoreTests/Fixtures/engineering.json) | 18 synthetic prompts and expected behaviors |
-| [PromptCore](Sources/PromptCore) | Swift response validation and session matching |
+| How do I coordinate agents and choose models within a budget? | [Skydive workflow and reusable prompts](docs/SKYDIVE.md) |
+| How do I stay in CAD and see or hear progress? | [Overlay, voice and interruption plan](docs/INTERACTION.md) |
+| How do we preserve model judgment and check hallucinations? | [Model autonomy, technical English and evaluation](docs/AUTONOMY.md) |
+| What has actually been tested? | [Project status](STATUS.md) |
 
-This is a public repository. Keep private engineering drawings, real conversations, API keys and user data outside the checkout. Use synthetic inputs for shared tests.
+## Hand this to another agent
+
+> Read STATUS.md and the relevant design guide. Help me run or evaluate the workflow I request. Preserve my objective and confirmed constraints. Use your judgment on methods. Separate measured outcomes from proposals. Ask before starting an unrequested build.
+
+If you later want a software implementation, name the component and the completion criteria. The [developer handoff](AGENTS.md) and [optional editor design](docs/BUILD.md) are available without importing the entire [historical product review](docs/RESEARCH.md) into the model context.
+
+## Earlier Swift starter
+
+The repository also contains [PromptCore](Sources/PromptCore), a small Swift library for review responses and session identity, [editor instructions](Sources/PromptCore/Resources/Engineering-Prompt-Editor.txt) and [18 synthetic cases](Tests/PromptCoreTests/Fixtures/engineering.json). The optional library can be checked with `swift test` using a compatible Swift toolchain. Its tests do not measure model quality. No app is needed to read or try the workflow.
+
+Keep private engineering drawings, usage details, real conversations and credentials outside this public repository.
