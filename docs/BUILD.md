@@ -2,7 +2,11 @@
 
 Implement each milestone end to end, then continue through the remaining milestones in [the handoff](../AGENTS.md). Use the companion [editor instructions](../Sources/PromptCore/Resources/Engineering-Prompt-Editor.txt) for the rewrite model. The product's only output is text the user can review, edit and insert. Never execute the engineering request, start agents, submit messages, or alter designs.
 
-## The first interaction
+## Current implementation and direction
+
+Start with [Prompt Bench and Skydive](SKYDIVE.md). The user can speak to an independent computer-use operator or paste a proposal. The native app owns engineering review. Keep the visible window and review-only copy path functional throughout development. A provider is an alternative when the user needs an app-generated draft. Use hooks for events and explicit source readers for verified facts. Do not poll the screen to monitor background work.
+
+## Optional direct editor workflow
 
 A user dictates into an unsent draft in Codex, the Code tab of Claude Desktop, or Google Antigravity App. They select their words and press a configurable shortcut. A small floating panel shows the original, a proposed rewrite and any material uncertainty. The user can also dictate or paste straight into the panel. The host app keeps responsibility for speech recognition.
 
@@ -10,7 +14,7 @@ A user dictates into an unsent draft in Codex, the Code tab of Claude Desktop, o
 
 ## Milestone 1 — Deliver a useful editor without live integrations
 
-- Create a SwiftUI menu bar app with an AppKit floating panel. Capture the frontmost app, focused element, selected range and selected text before presenting the panel. Ask for macOS Accessibility access only when the user enables selection support. Stay usable without that permission. Never read password fields or continuously watch the clipboard.
+- Extend the existing SwiftUI app with optional menu bar and floating panel access. Keep direct editor access optional and stage it after copy-only review. Capture the frontmost app, focused element, selected range and selected text before presenting the panel. Ask for macOS Accessibility access only when the user enables selection support. Stay usable without that permission. Never read password fields or continuously watch the clipboard.
 - Start with user-selected projects. Let the user pin a short project goal, current revision, terminology, constraints, a reference excerpt and what that reference should inform. Keep an optional target session and model picker. Make the active project and target visible. Use a blank project if uncertain.
 - Prepare a bounded input with the draft, relevant project facts and the recipient's known capabilities. Use one configurable language model behind a Swift protocol. Include an offline fixture provider for tests. Label it as a demo. Keep files local by default, make any remote processing opt-in, and show which excerpts will be sent. Store provider credentials in Keychain.
 - Request the JSON format in the companion instructions. Decode and validate the response. If parsing fails or the model is unavailable, keep the draft intact and offer retry. Render a question instead of an insertable draft if a key decision is missing. Append the answer to the original request and regenerate.
