@@ -4,6 +4,10 @@ A macOS companion for turning rough dictation into precise prompts for mechanica
 
 **Current state** · This repository contains a tested Swift core, product specification, research and evaluation cases. The menu bar application, model providers, desktop integrations and engineering context readers are still to be built. See [progress](STATUS.md).
 
+## Try the workflow without building an app
+
+Read the [Skydive multi-agent workflow](docs/SKYDIVE.md). It includes reusable instructions, a five-line handoff, a worked example across three desktop agents, and criteria for deciding what to automate later.
+
 ## Start the build with any coding agent
 
 Clone this repository or download its ZIP and open the extracted folder in an agent with file and terminal access. Use a Mac with Xcode for the desktop build. Paste this instruction into the agent.

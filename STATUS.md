@@ -1,6 +1,8 @@
 # Project status
 
-**Next action** — Run `swift test`, then add the macOS executable target, menu bar entry and floating panel. Wire manual text input through the bundled instructions and a labelled fixture provider into PromptCore.Review. Continue with a real model provider and guarded insertion.
+**Current direction** — Evaluate the [Skydive multi-agent workflow](docs/SKYDIVE.md) using existing apps first. No app implementation is requested during this planning stage.
+
+**If explicitly asked to build later** — Run `swift test`, then add the macOS executable target, menu bar entry and floating panel. Wire manual text input through the bundled instructions and a labelled fixture provider into PromptCore.Review. Continue with a real model provider and guarded insertion.
 
 ## Progress
 
