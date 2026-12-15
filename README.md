@@ -1,24 +1,8 @@
 # Engineering Prompt Assistant
 
-**Prompt Bench** is a macOS prototype for reviewing engineering prompts before they reach Codex, Claude Code or Antigravity. Keep your existing dictation or ask Skydive to read an approved reference and write a proposal in this window. Compare it with your original, resolve any open question and copy just the reviewed text.
+A macOS companion for turning rough dictation into precise prompts for mechanical, aerospace and electronics work. Keep using the speech input in **Codex Desktop, Claude Code in Claude Desktop, or Google Antigravity Desktop**. Select an unsent draft, review the proposed wording and insert it yourself.
 
-![Prompt Bench showing a synthetic enclosure clearance request and revision discrepancy](docs/preview.png)
-
-## Try the prototype
-
-On a Mac with Xcode and Swift 5.9 or newer, run the following commands.
-
-```sh
-git clone https://github.com/jagathsrujan/engineering-prompt-assistant.git
-cd engineering-prompt-assistant
-swift test
-./scripts/package-mac.sh
-open ".build/local/Prompt Bench.app"
-```
-
-The script makes an ad-hoc signed local build. Choose **Try example** or **Skydive setup**. The [Skydive guide](docs/SKYDIVE.md) includes spoken examples, permission boundaries and fallback steps. Skydive operates the visible UI independently. It requires eligible ChatGPT access. You can always type or paste manually.
-
-**What works today** · A native review window, setup instructions, limited local checks for measurements and wording, question handling and reviewed copying. No built-in inference, chat binding, live CAD access or background monitoring yet. The target selector is a label. See [progress](STATUS.md).
+**Current state** · This repository contains a tested Swift core, product specification, research and evaluation cases. The menu bar application, model providers, desktop integrations and engineering context readers are still to be built. See [progress](STATUS.md).
 
 ## Start the build with any coding agent
 
@@ -40,9 +24,18 @@ The selected part is the enclosure lid in revision C.
 
 If the units or target are unclear, the editor asks a short question. If another agent used a different board revision, the editor shows that discrepancy separately. It never sends the message.
 
-## Repository map
+## Run the starter
 
-The test suite checks local behavior and fixture structure. Model accuracy and live Skydive operation need separate testing.
+Use Swift 5.9 or newer with Swift Package Manager. The current library and tests have no external package dependencies and require no model credentials.
+
+```sh
+git clone https://github.com/jagathsrujan/engineering-prompt-assistant.git
+cd engineering-prompt-assistant
+swift test
+swift build -c release
+```
+
+The release command currently builds a library. The first app milestone adds a launchable desktop target. The existing tests check response validation, insertion boundaries, session matching and resource integrity. They do not measure model accuracy.
 
 | File | Purpose |
 |---|---|
