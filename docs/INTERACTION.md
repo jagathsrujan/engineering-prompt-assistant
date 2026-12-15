@@ -12,6 +12,8 @@ Use that surface first. Ask for a short note or a pointer on demand. These sourc
 
 ## What you would see over a CAD window
 
+The [Relay gallery](mockups/README.md) shows the proposed controls over CAD, a board editor and three tiled agent windows. Relay is a working name for the overlay.
+
 A proposed expanded view after a spoken correction might look like this. A compact view can show only the first line and a microphone indicator. For the initial trial ask Skydive to display that line as a note.
 
 ```text

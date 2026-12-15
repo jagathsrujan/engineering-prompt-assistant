@@ -2,7 +2,7 @@
 
 **15 December 2026 · Planning and evaluation**
 
-The current deliverable is a workflow design. The proposed overlay and voice paths are unimplemented. No desktop settings, agent permissions or subscriptions need to change to read this plan.
+The current deliverable is a workflow design with [five macOS mockups](docs/mockups/README.md). The proposed overlay and voice paths are unimplemented. No desktop settings, agent permissions or subscriptions need to change to read this plan.
 
 ## Suggested next experiment
 
